@@ -171,4 +171,53 @@ We then add it to the gateways.js file as the following
 
 # How Gateway Integration works in the Reference Wallet
 
-TODO
+The following documentation goes in to the dept of how the code handles the various API calls in previous section of this document. This section is intended for development and integration understandings.
+
+## Generating the available Backed Assets
+
+By the various APIs the reference wallet builds up a list of assets that an be deposited or withdrawn through the Gateway Exchange service provided. It is up to this service provider to supply the correct responses to make sure this list stay accurate and valid.
+
+### 1. Queries
+
+We query the `/coins`, `/trading-pairs` and `/active-wallets` APIs. 
+
+1. Build an array of `tradeableCoins[inputCoinType][outputCoinType]`
+2. Itteriate all coins and check if we can deposit/withdraw them
+- a. If `tradeableCoins[coin.backingCoinType][coin.coinType]` exists, deposits are enabled
+- b. If `tradeableCoins[coin.coinType][coin.backingCoinType]` exists, withdrawls are enabled
+3. Itteriate trough all backed coins and check
+- a. That the coin has the backers name (DAC.xxx)
+- b. That the coin has the backingCoinType string
+- c. That is has a corresponding asset friend (ie. DAC.BTC required BTC to be present)
+4. Ensure that the walletType is set and the name is present in the `/active-wallets` list.
+- This sets the `isAvailable: true` flag
+
+If all conditions are valid the asset will be pushed to the backed asset array as the following object structure.
+
+```
+object = {
+    "name":"Bitcoin",
+    "intermediateAccount":"dac-dex",
+    "gateFee":"0.000000",
+    "walletType":"btc",
+    "backingCoinType":"bitcoin",
+    "symbol":"DAC.BTC",
+    "supportsMemos":true,
+    "depositAllowed":true,
+    "withdrawalAllowed":true,
+    "isAvailable":true
+}
+``` 
+
+# Other Cases
+
+There are other cases where gateways have been integrated in a "lighter" fashion or with a few tweaks to work.
+
+### RUDEX
+Rudex is implemented trough a "simple" system, only requiring one API call. The API returns all details in a single push, this limits the UI and is also the reason why the Backed Asset object for RuDex looks a little different.
+
+### Crypto Bridge
+Crypto Bridge is implemented without the requirements of `/active-wallets`, limiting the UI to be able to sense when an asset isn't possible to deposit/withdraw.
+
+### BlockTrades
+BlockTrades is implemented separately through a `fetchBackingAsset()` call, but uses the same techniques used by the Gateway Exchanges.
