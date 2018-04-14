@@ -166,3 +166,9 @@ We then add it to the gateways.js file as the following
         },
     },
 ```
+
+------
+
+# How Gateway Integration works in the Reference Wallet
+
+TODO
