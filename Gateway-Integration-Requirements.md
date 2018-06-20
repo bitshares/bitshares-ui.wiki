@@ -15,6 +15,9 @@ Returns a JSON array containing all assets and backed assets.
 
 For example, if the gateway exchange supports Bitcoin, lets call them DAC.xxx assets, it should include the following two entries.
 
+#### NOTES
+The walletSymbol on the real asset needs to have the same name as the backing asset name. Example: `walletSymbol: BTC` corresponds to the backed asset `DAC.BTC` 
+
 ```
 object = {
     coinType: "dac.btc"
