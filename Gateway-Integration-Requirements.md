@@ -31,6 +31,8 @@ object = {
     notAuthorizedReasons: null
     backingCoinType: "btc"
     gateFee: "0.000000"
+    minAmount: "0.003"
+    maxAmount: "999999999"
     intermediateAccount: "dac-dex"
     coinPriora: 0
     maintenanceReason: null
@@ -51,6 +53,8 @@ object = {
     notAuthorizedReasons: null
     backingCoinType: null
     gateFee: "0.000900"
+    minAmount: "0.00000001"
+    maxAmount: "999999999"
     intermediateAccount: "dac-dex"
     coinPriora: 0
     maintenanceReason: ""
@@ -202,6 +206,8 @@ object = {
     "walletType":"btc",
     "backingCoinType":"bitcoin",
     "symbol":"DAC.BTC",
+    "minAmount": "0.003"
+    "maxAmount": "999999999"
     "supportsMemos":true,
     "depositAllowed":true,
     "withdrawalAllowed":true,
