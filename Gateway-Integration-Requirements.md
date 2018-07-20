@@ -133,6 +133,10 @@ The response should return a coin wallet address for the user to deposit to. If 
   "comment": ""
 }
 ```
+### 6. Withdrawl Memo
+When a user initiates a withdrawl, the wallet will generate a TX with a memo containing a string with the selected asset and the users address, example `btc:<my-address>`. 
+
+If `useFullAssetName` is set for the gateway, the selected asset will also contain the gateway name, example `brdige.btc:<address>`
 
 ## Configuring Exchange Gateway
 
