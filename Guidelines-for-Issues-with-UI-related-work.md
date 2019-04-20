@@ -8,6 +8,8 @@ The appliaction uses a custom wrapper based on Ant Framework [http://ant.design]
 
 A live example for the Bitshares-UI Style Guide is located on [https://styleguide.bitshares.org/#/dark](https://styleguide.bitshares.org/#/dark). All integrated Components can be found in the Github repository on [https://github.com/bitshares/bitshares-ui-style-guide](https://github.com/bitshares/bitshares-ui-style-guide).
 
+All Ant Framework components can be found on [https://ant.design/docs/react/introduce](https://ant.design/docs/react/introduce).
+
 Any missing components required for design should be created as a new issue on the bitshares-ui repo for integration.
 
 ### Replace old components
